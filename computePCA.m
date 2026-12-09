@@ -49,7 +49,7 @@ end
 %each image if we only need to recover 90% of the data in the image?
 %Include the training mean image in the storage calculation.
 
-k90 = find(errors <= 10,1);
+k90 = find(errors <= 10,1); %finding minimum number of principal components needed to achieve an approximation error of 10% or less
 
 [M,N] = size(X);
 originalStorage = M*N;

@@ -11,10 +11,10 @@ A = X-mu;
 
 %plot the original image 
 originalImage = X(:,1);
-originalImage = reshape(originalImage, imageSize);
+originalImage = reshape(originalImage, imageSize); %need to reshape to ensure dimensions are same 
 figure;
-subplot(1,length(features)+1,1);
-imagesc(originalImage, [0 255]);
+subplot(1,length(features)+1,1); %make subplot for each feature and +1 goes to the next one
+imagesc(originalImage, [0 255]); %had to use imagesc to ensure all images looked similar to each other 
 colormap gray;
 axis image;
 title('Original Image');
@@ -38,7 +38,7 @@ for i = 1:length(features)
     %print the results
     fprintf('%d features: %.4f%% average error\n', d, averageError);
     fprintf('%d features: %.4f%% overall error\n', d, overallError);
-    % Select the first reconstructed image
+    %select the first reconstructed image
     reconstructedImage = Xd(:,1);
     reconstructedImage = reshape(reconstructedImage, imageSize);
 
